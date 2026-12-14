@@ -70,10 +70,11 @@ echo "   node $(node --version)"
 stellar network health --network "$NETWORK" 2>&1 | grep -i health | sed 's/^/   /' || true
 
 step "1. Build MuxVault (soroban-sdk 30, wasm32v1-none)"
-stellar contract build 2>&1 | tail -1 | sed 's/^/   /'
+stellar contract build >"$RUN_DIR/build.log" 2>&1 || { cat "$RUN_DIR/build.log" >&2; exit 1; }
 WASM="$ROOT/target/wasm32v1-none/release/muxpay.wasm"
+echo "   built $WASM"
 [ -f "$WASM" ] || { echo "wasm not built" >&2; exit 1; }
-echo "   wasm sha256: $(sha256sum "$WASM" | cut -d' ' -f1)"
+echo "   wasm sha256: $(sha256sum "$WASM" | cut -d" " -f1)"
 
 step "2. Create and fund demo accounts with Friendbot (testnet XLM only)"
 RUN_ID="$(date +%m%d%H%M%S)"
@@ -132,7 +133,7 @@ BOB_DEPOSIT_TX="$TX"
 txlink "$TX"; record deposit_external "$TX" '{"customer": "bob", "amount": "120000000"}'
 echo "   reconcile before attribution: $(view "$VAULT" reconcile --token "$XLM")"
 
-step "7. Indexer sees the W deposit (to_muxed_id = 2) and the operator credits bob with credit_external"
+step "7. Bob's W deposit carries to_muxed_id = 2 in the SAC event; the operator credits bob with credit_external"
 echo "   deposit tx $BOB_DEPOSIT_TX carries to_muxed_id 2 in the SAC transfer event;"
 echo "   the dashboard indexer uses exactly that field to propose the credit."
 invoke muxpay-demo-operator "$VAULT" credit_external --token "$XLM" --id 2 --amount 120000000 --reference "$BOB_DEPOSIT_TX"
