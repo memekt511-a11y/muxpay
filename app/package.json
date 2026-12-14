@@ -1,0 +1,14 @@
+{
+  "name": "muxpay-app",
+  "version": "0.1.0",
+  "description": "MuxPay indexer, API and dashboard",
+  "scripts": {},
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.5.0",
+    "qrcode": "^1.5.4"
+  }
+}

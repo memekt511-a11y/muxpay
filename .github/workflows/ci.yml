@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32v1-none
+      - name: Install Stellar CLI 30.0.1
+        run: |
+          curl -sSL https://github.com/stellar/stellar-cli/releases/download/v30.0.1/stellar-cli-30.0.1-x86_64-unknown-linux-gnu.tar.gz | tar -xz
+          sudo mv stellar /usr/local/bin/
+          stellar --version
+      - name: Unit tests
+        run: cargo test --locked
+      - name: Build contract
+        run: stellar contract build
+
+  app:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install and syntax-check
+        working-directory: app
+        run: |
+          npm ci --no-audit --no-fund
+          node --check server.mjs
+          node --check public/app.js
+          bash -n ../demo.sh

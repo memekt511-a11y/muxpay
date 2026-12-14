@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MuxPay — muxed contract deposit addresses</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <div class="logo">M</div>
+      <div>
+        <h1>MuxPay</h1>
+        <p class="sub">One vault contract, one W… deposit address per customer, balances attributed on-chain</p>
+      </div>
+    </div>
+    <div class="net" id="net">connecting…</div>
+  </header>
+
+  <main>
+    <section class="cards" id="recon"></section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Customers &amp; deposit addresses</h2>
+        <span class="hint">W… = CAP-0084 muxed contract address (vault contract + customer mux id)</span>
+      </div>
+      <div class="customers" id="customers"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Activity</h2>
+        <span class="hint">Indexed from Soroban RPC events; every row links to the real transaction</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Time (WIB)</th><th>Type</th><th>Customer</th><th>Amount</th><th>Path</th><th>Status</th><th>Tx</th></tr>
+          </thead>
+          <tbody id="activity"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Deployment</h2></div>
+      <dl class="deploy" id="deploy"></dl>
+    </section>
+  </main>
+  <footer>MuxPay · Stellar Hacks: Full Orbit · testnet only · balances are read from the contract, not from a database</footer>
+  <script src="/app.js"></script>
+</body>
+</html>

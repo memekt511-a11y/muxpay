@@ -1,0 +1,17 @@
+# Rust build output
+target
+
+# Stellar CLI local settings / identities (keys must never be committed)
+.soroban
+.stellar
+
+# Demo run artifacts (deployment json of the fresh demo vault, logs)
+.demo
+
+# Node
+node_modules
+
+# Secrets
+.env
+.env.*
+*.secret
